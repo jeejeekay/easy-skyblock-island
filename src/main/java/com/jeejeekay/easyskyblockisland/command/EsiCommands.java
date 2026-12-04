@@ -80,8 +80,10 @@ public final class EsiCommands {
         Vec3i size = new Vec3i(area.getXSpan(), area.getYSpan(), area.getZSpan());
 
         StructureTemplate template = new StructureTemplate();
-        // Air (and, when saving, boundary markers) is left out so a placed island never carves into water or terrain around it.
-        template.fillFromWorld(player.level(), min, size, false, Blocks.AIR);
+        // Every block with its state and block entity data (chest contents, sign text, ...) plus entities
+        // (item frames, armour stands, paintings, animals; never players). Air and boundary markers are
+        // left out so a placed island never carves into water or terrain around it.
+        template.fillFromWorld(player.level(), min, size, true, Blocks.AIR);
         template.setAuthor(player.getName().getString());
         try {
             IslandTemplates.save(name, template);

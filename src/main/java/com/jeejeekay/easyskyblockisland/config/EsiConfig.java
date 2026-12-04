@@ -44,6 +44,9 @@ public class EsiConfig {
     /** Pre-selects the Skyblock Islands world type on the Create World screen. */
     public boolean makeDefaultWorldType = true;
 
+    /** How far (in blocks) to look around an island's spawn for a safe place to put players without a bed. */
+    public int safeSpawnRadius = 8;
+
     public LinkedHashMap<String, Dimension> dimensions = new LinkedHashMap<>();
 
     public static class Dimension {
@@ -109,6 +112,8 @@ public class EsiConfig {
         public Integer y = null;
         public int x = 0;
         public int z = 0;
+        /** New Nether portals into this dimension are built on its island instead of floating at the matching spot. */
+        public boolean portalsOnIsland = true;
     }
 
     // ------------------------------------------------------------------ defaults
@@ -123,12 +128,16 @@ public class EsiConfig {
         overworld.generator.seaLevel = 63;
         overworld.island.template = "default";
         overworld.island.placement = PLACEMENT_SPAWN;
+        // Strongholds, so Eyes of Ender lead to an End portal.
+        overworld.structures = new Filter(true, true, List.of("minecraft:stronghold"));
         config.dimensions.put(OVERWORLD, overworld);
 
         Dimension nether = new Dimension();
         nether.enabled = true;
         nether.island.template = "nether";
         nether.island.placement = PLACEMENT_FIRST_ARRIVAL;
+        // Fortresses (floating in the void), for blaze rods and wither skeleton skulls.
+        nether.structures = new Filter(true, true, List.of("minecraft:fortress"));
         config.dimensions.put(NETHER, nether);
 
         Dimension end = new Dimension();

@@ -6,6 +6,7 @@ import com.jeejeekay.easyskyblockisland.config.EsiConfig;
 import com.jeejeekay.easyskyblockisland.island.IslandPlacer;
 import com.jeejeekay.easyskyblockisland.island.IslandSavedData;
 import com.jeejeekay.easyskyblockisland.island.IslandTemplates;
+import com.jeejeekay.easyskyblockisland.island.SafeSpot;
 import com.jeejeekay.easyskyblockisland.world.LayeredVoidChunkGenerator;
 import com.jeejeekay.easyskyblockisland.world.WorldSetup;
 import net.minecraft.core.BlockPos;
@@ -100,7 +101,7 @@ public final class ServerEvents {
         if (data.hasStarted(player.getUUID())) {
             return;
         }
-        if (sendToStartIsland(player, true)) {
+        if (sendToStartIsland(player)) {
             data.markStarted(player.getUUID());
         }
     }
@@ -110,10 +111,30 @@ public final class ServerEvents {
         if (event.isEndConquered() || !(event.getEntity() instanceof ServerPlayer player) || WorldSetup.snapshot() == null) {
             return;
         }
-        // Vanilla clears the respawn point when the bed or anchor is gone; only then step in.
-        if (player.getRespawnPosition() == null) {
-            sendToStartIsland(player, true);
+        // Beds, anchors and /spawnpoint keep vanilla's respawn; only players without one go to the island.
+        if (player.getRespawnPosition() == null || isOldIslandSpawnPoint(player)) {
+            if (player.getRespawnPosition() != null) {
+                player.setRespawnPosition(Level.OVERWORLD, null, 0, false, false); // see isOldIslandSpawnPoint
+            }
+            sendToStartIsland(player);
         }
+    }
+
+    /**
+     * Worlds made before 1.0.0 was released gave new players a forced spawn point on the island's
+     * spawn marker. Vanilla doesn't check for ground under a forced spawn point, so it's replaced by
+     * the safe-spot search here. A spawn point on a bed or anchor, or set somewhere else with
+     * /spawnpoint, is left alone.
+     */
+    private static boolean isOldIslandSpawnPoint(ServerPlayer player) {
+        EsiConfig snapshot = WorldSetup.snapshot();
+        String start = snapshot == null ? null : snapshot.startDimension();
+        BlockPos pos = player.getRespawnPosition();
+        if (start == null || pos == null || !player.isRespawnForced() || !player.getRespawnDimension().location().toString().equals(start)) {
+            return false;
+        }
+        IslandPlacer.Placed island = IslandSavedData.get(player.server).island(start);
+        return island != null && island.spawn().equals(pos);
     }
 
     @SubscribeEvent
@@ -171,8 +192,11 @@ public final class ServerEvents {
         return placed;
     }
 
-    /** Teleports a player onto the start island. Returns false when there's no start island. */
-    public static boolean sendToStartIsland(ServerPlayer player, boolean setRespawn) {
+    /**
+     * Teleports a player onto the start island, at the nearest safe spot to its spawn marker
+     * (within {@code safe_spawn_radius} blocks). Returns false when there's no start island.
+     */
+    public static boolean sendToStartIsland(ServerPlayer player) {
         EsiConfig snapshot = WorldSetup.snapshot();
         if (snapshot == null) {
             return false;
@@ -186,12 +210,14 @@ public final class ServerEvents {
         if (island == null || level == null) {
             return false;
         }
-        BlockPos spawn = island.spawn();
+        int radius = Math.max(0, Math.min(32, snapshot.safeSpawnRadius));
+        BlockPos spawn = SafeSpot.find(level, island.spawn(), radius);
+        if (spawn == null) {
+            EasySkyblockIsland.LOGGER.warn("No safe spot within {} blocks of the island spawn {}; using the spawn itself", radius, island.spawn().toShortString());
+            spawn = island.spawn();
+        }
         player.teleportTo(level, spawn.getX() + 0.5, spawn.getY() + 0.1, spawn.getZ() + 0.5, island.yaw(), 0);
         player.fallDistance = 0;
-        if (setRespawn) {
-            player.setRespawnPosition(level.dimension(), spawn, island.yaw(), true, false);
-        }
         return true;
     }
 
