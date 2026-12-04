@@ -11,7 +11,7 @@ First release.
 - Respawning without a bed or anchor puts you at the nearest safe spot on the start island.
 - "Skyblock Islands" world type, selected by default, with a picker and spinning 3D island preview under Customize.
 - Defaults: void overworld with strongholds; void Nether with fortresses and its own island; End unchanged. Only those two structures generate.
-- Bundled islands: `default`, `classic`, `coastalcrescent`, `lottasaplings`, `nether`.
+- Bundled islands: `default`, `classic`, `coastalcrescent`, `lottasaplings`, `nether`. Every overworld island's starting chest has a lava bucket and ice.
 - New Island Wand and Boundary Marker textures.
 - Strongholds are built whole in islands dimensions instead of loose floating pieces.
 - Each world keeps its own copy of the settings and islands.

@@ -1,5 +1,7 @@
 # Easy Skyblock Island
 
+<img src="src/main/resources/logo.png" alt="Easy Skyblock Island" width="200">
+
 A small Forge 1.20.1 mod that turns any dimension into a superflat-style void or ocean world and drops an island you built into it. It has one island per dimension, with no teams, invites, visiting or protection.
 
 - **Generator:** each dimension gets a list of solid layers (or none) plus an optional liquid up to a sea level. With no layers and no liquid, it's a plain void.
