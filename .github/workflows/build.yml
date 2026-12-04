@@ -1,0 +1,33 @@
+# Builds the mod on every push. Results: GitHub repo -> "Actions" tab; the jar is under the run's "Artifacts".
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:   # "Run workflow" button in the Actions tab
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4   # caches Minecraft + dependencies between runs
+
+      - name: Build (compile + jar)
+        run: |
+          chmod +x gradlew
+          bash .github/scripts/gradle-run.sh "forge build" build
+
+      - name: Upload jar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: easy_skyblock_island-forge
+          path: build/libs/*.jar
+          if-no-files-found: ignore

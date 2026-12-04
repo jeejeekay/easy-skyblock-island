@@ -17,14 +17,18 @@ A small Forge 1.20.1 mod that turns any dimension into a superflat-style void or
 
 ## Building
 
-Gradle has to run on a **JDK 17** (Gradle 8.8 can't run on Java 23 or newer). On Windows PowerShell, point `JAVA_HOME` at a JDK 17 for the session and use `.\gradlew` (plain `gradlew` runs whatever is on your PATH, not this project's wrapper):
+The first time, run **`install.bat`** (Windows) or `./install.sh` (macOS/Linux). It installs JDK 17 and Git if they're missing. Forge 1.20.1 builds with Gradle 8.8, which can't run on Java 23 or newer.
 
-```powershell
-$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.x-hotspot"   # your JDK 17 folder
-.\gradlew build
-```
+Then run **`compile.bat`** (double-click it) or `./compile.sh`. The jar ends up in `dist/` as `easy_skyblock_island-forge-1.20.1-<version>.jar`, and the Gradle output in `dist/logs/`.
 
-On Linux/macOS: `./gradlew build`. The jar ends up in `build/libs/`. The mod uses a mixin and access transformers, and both are set up in `build.gradle`.
+| Option | What it does |
+|---|---|
+| *(none)* | Builds this folder. Once the repo has `mc/*` branches for other Minecraft versions, builds every one of them instead, each in its own folder under `.build/`. |
+| `1.21.1` | Builds only the `mc/1.21.1` branch. |
+| `--here` | Builds this folder, including changes you haven't committed. |
+| `--mods "<folder>"` | Also installs the jar into that `mods` folder, replacing the old one. Close Minecraft first. |
+
+Every push to GitHub is also built by GitHub Actions (the **Actions** tab); the jar is under each run's **Artifacts**.
 
 ## Using it
 

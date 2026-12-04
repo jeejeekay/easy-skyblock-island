@@ -22,3 +22,7 @@ eclipse
 run
 run-data
 logs
+
+# made by compile.sh / compile.bat
+.build/
+dist/
