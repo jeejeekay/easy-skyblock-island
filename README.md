@@ -144,7 +144,7 @@ The config file is `config/easy_skyblock_island/config.json`. The defaults are:
   - With `spawn`, the island is placed at x/z when the world is created. New players start on the overworld's spawn island if it has one, otherwise on the first dimension that does.
   - Players who die without a bed or anchor go back to that island, at the nearest safe spot within `safe_spawn_radius` blocks of its spawn. Beds, anchors and `/spawnpoint` work as normal.
   - With `first_arrival`, the island is placed under the first player to enter the dimension. Set `y` for dimensions where you arrive mid-air, such as Ad Astra planets.
-- **Structures in a void or ocean:** strongholds and fortresses generate where vanilla would put them, so in a void they float, and in an ocean world a stronghold may be partly underwater.
+- **Structures in a void or ocean:** strongholds and fortresses generate where vanilla would put them, so in a void they float, and in an ocean world a stronghold may be partly underwater. Strongholds are built whole in islands dimensions (vanilla only builds their walls where there's already solid ground, which leaves a void stronghold in loose pieces).
 - **The End:** if you switch the End on with `features` off, leave `minecraft:end_spike` and `minecraft:end_gateway_return` in the whitelist so the dragon fight still works.
 
 ## License

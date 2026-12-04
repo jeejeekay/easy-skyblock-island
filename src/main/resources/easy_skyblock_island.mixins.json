@@ -6,7 +6,8 @@
   "refmap": "easy_skyblock_island.refmap.json",
   "mixins": [
     "MinecraftServerMixin",
-    "PortalForcerMixin"
+    "PortalForcerMixin",
+    "StructurePieceMixin"
   ],
   "client": [],
   "injectors": {

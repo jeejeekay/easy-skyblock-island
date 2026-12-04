@@ -13,4 +13,5 @@ First release.
 - Defaults: void overworld with strongholds; void Nether with fortresses and its own island; End unchanged. Only those two structures generate.
 - Bundled islands: `default`, `classic`, `coastalcrescent`, `lottasaplings`, `nether`.
 - New Island Wand and Boundary Marker textures.
+- Strongholds are built whole in islands dimensions instead of loose floating pieces.
 - Each world keeps its own copy of the settings and islands.
