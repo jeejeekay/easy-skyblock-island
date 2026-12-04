@@ -71,11 +71,24 @@ Air of any kind (including cave air) and structure voids aren't saved either, so
 
 When an island is placed, it never overwrites solid blocks that are already there, such as a Nether portal frame or the End platform. Air, water and other replaceable blocks are overwritten.
 
+## Bundled islands
+
+| Island | What it is |
+|---|---|
+| `default` | The overworld start island: grass and dirt with an oak tree and a starting chest. |
+| `classic` | Grass and dirt with an oak tree and a starting chest (7×8). |
+| `coastalcrescent` | A larger island of grass and sand with an oak tree and a starting chest (21×21). |
+| `lottasaplings` | A small grass island with dark oak, jungle, birch, spruce and bamboo saplings and a starting chest. |
+| `nether` | The Nether island: crimson and warped nylium halves, fungi, soul sand with nether wart, netherrack underside. |
+
+Pick any of them per dimension under **Customize**, or set `island.template` in the config. Your own saved islands appear alongside them.
+
 ## Configuration
 
 The config file is `config/easy_skyblock_island/config.json`. The defaults are:
 
-- **Overworld:** the ocean world (layers plus water up to y 62) with the `default` island at spawn. Strongholds generate (and nothing else), so Eyes of Ender lead to an End portal.
+- **Overworld:** a void with the `default` island at spawn. Strongholds generate (and nothing else), floating in the void, so Eyes of Ender lead to an End portal.
+  For an ocean world instead, set the generator to `"layers": "minecraft:bedrock,31*minecraft:deepslate,32*minecraft:stone,3*minecraft:sand"`, `"liquid": "minecraft:water"`, `"sea_level": 63`.
 - **Nether:** a void with the `nether` island at the first portal. That island is crimson nylium on one half and warped nylium on the other, with both fungi, soul sand with nether wart, and a netherrack underside. Nether fortresses generate, floating in the void, for blaze rods and wither skeleton skulls.
 - **End:** vanilla, but set up so switching it on gives a void End that still has its pillars and return gateway.
 
@@ -88,11 +101,11 @@ The config file is `config/easy_skyblock_island/config.json`. The defaults are:
       "enabled": true,              // false = this mod leaves the dimension alone
       "replace_generator": true,    // false = keep normal terrain (the biome list still applies)
       "generator": {
-        "layers": "minecraft:bedrock,31*minecraft:deepslate,32*minecraft:stone,3*minecraft:sand", // bottom first; "" = no floor
+        "layers": "",               // bottom first, e.g. "minecraft:bedrock,31*minecraft:deepslate"; "" = no floor (void)
         "layers_bottom_y": null,    // null = bottom of the dimension
-        "liquid": "minecraft:water",// "" = no sea
+        "liquid": "",               // e.g. "minecraft:water"; "" = no sea
         "liquid_bottom_y": null,    // null = bottom of the dimension
-        "sea_level": 63             // liquid fills up to sea_level - 1; null = the dimension's normal sea level
+        "sea_level": null           // liquid fills up to sea_level - 1; null = the dimension's normal sea level
       },
       "biomes": {
         "use_list": false,          // false = normal biomes
@@ -131,7 +144,7 @@ The config file is `config/easy_skyblock_island/config.json`. The defaults are:
   - With `spawn`, the island is placed at x/z when the world is created. New players start on the overworld's spawn island if it has one, otherwise on the first dimension that does.
   - Players who die without a bed or anchor go back to that island, at the nearest safe spot within `safe_spawn_radius` blocks of its spawn. Beds, anchors and `/spawnpoint` work as normal.
   - With `first_arrival`, the island is placed under the first player to enter the dimension. Set `y` for dimensions where you arrive mid-air, such as Ad Astra planets.
-- **Structures in a void or ocean:** strongholds and fortresses generate where vanilla would put them, so in a void they float and in the ocean world a stronghold may be partly underwater.
+- **Structures in a void or ocean:** strongholds and fortresses generate where vanilla would put them, so in a void they float, and in an ocean world a stronghold may be partly underwater.
 - **The End:** if you switch the End on with `features` off, leave `minecraft:end_spike` and `minecraft:end_gateway_return` in the whitelist so the dragon fight still works.
 
 ## License

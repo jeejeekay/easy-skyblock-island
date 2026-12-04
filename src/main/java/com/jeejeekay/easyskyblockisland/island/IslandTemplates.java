@@ -33,7 +33,7 @@ import java.util.regex.Pattern;
 public final class IslandTemplates {
 
     public static final Pattern VALID_NAME = Pattern.compile("[a-z0-9_\\-]{1,64}");
-    public static final List<String> BUNDLED = List.of("default", "nether");
+    public static final List<String> BUNDLED = List.of("default", "nether", "classic", "coastalcrescent", "lottasaplings");
     private static final String WORLD_FOLDER = "easy_skyblock_island_islands";
 
     private IslandTemplates() {

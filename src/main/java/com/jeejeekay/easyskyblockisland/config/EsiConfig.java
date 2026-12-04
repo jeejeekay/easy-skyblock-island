@@ -123,9 +123,6 @@ public class EsiConfig {
 
         Dimension overworld = new Dimension();
         overworld.enabled = true;
-        overworld.generator.layers = "minecraft:bedrock,31*minecraft:deepslate,32*minecraft:stone,3*minecraft:sand";
-        overworld.generator.liquid = "minecraft:water";
-        overworld.generator.seaLevel = 63;
         overworld.island.template = "default";
         overworld.island.placement = PLACEMENT_SPAWN;
         // Strongholds, so Eyes of Ender lead to an End portal.
